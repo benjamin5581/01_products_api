@@ -18,14 +18,14 @@ pipeline {
         }
         stage('Docker Image') {
             steps {
-                sh 'docker build -t benjamin55/products_api .'
+                sh 'docker build -t benjaminpeter55/products_api .'
             }
         }
         stage('Docker Image push') {
             steps {
                 withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
-                    sh 'echo $docker_pwd | docker login -u benjamin55 --password-stdin'
-                    sh 'docker push benjamin55/products_api'
+                    sh 'echo $docker_pwd | docker login -u benjaminpeter55 --password-stdin'
+                    sh 'docker push benjaminpeter55/products_api'
                 }
             }
         }
